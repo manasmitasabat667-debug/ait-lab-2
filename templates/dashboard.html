@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Sidebar / Profile Card -->
+    <aside class="profile-card glass-panel">
+        <div class="profile-header">
+            <div class="avatar-placeholder">{{ data.profile.name[0] }}</div>
+            <h1>{{ data.profile.name }}</h1>
+            <h2>{{ data.profile.title }}</h2>
+        </div>
+        <div class="contact-info">
+            <p><strong>Phone:</strong> {{ data.profile.contact.phone }}</p>
+            <p><strong>Email:</strong> <a href="mailto:{{ data.profile.contact.email }}">{{ data.profile.contact.email
+                    }}</a></p>
+            <p><strong>Location:</strong> {{ data.profile.contact.address }}</p>
+            <p><strong>Links:</strong> <a href="{{ data.profile.contact.linkedin }}" target="_blank">LinkedIn</a></p>
+        </div>
+        <div class="soft-skills">
+            <h3>Soft Skills</h3>
+            <div class="tags">
+                {% for skill in data.soft_skills %}
+                <span class="tag">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Summary Section -->
+        <section class="summary-card glass-panel">
+            <h3>Professional Summary</h3>
+            <p>{{ data.profile.summary }}</p>
+        </section>
+
+        <!-- Stats / Quick Info Row -->
+        <div class="stats-row">
+            <div class="stat-card glass-panel">
+                <h4>Education</h4>
+                {% for edu in data.education %}
+                <p class="highlight">{{ edu.degree }}</p>
+                <p class="subtext">{{ edu.institution }}</p>
+                <p class="year">{{ edu.year }}</p>
+                <p class="grade">{{ edu.grade }}</p>
+                {% endfor %}
+            </div>
+            <div class="stat-card glass-panel">
+                <h4>Certifications</h4>
+                <ul>
+                    {% for cert in data.certifications %}
+                    <li>{{ cert }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <section class="skills-card glass-panel">
+            <h3>Technical Skills</h3>
+            <div class="skills-grid">
+                {% for category, skills in data.skills.items() %}
+                <div class="skill-category">
+                    <h4>{{ category }}</h4>
+                    <div class="tags">
+                        {% for skill in skills %}
+                        <span class="tag skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="projects-card glass-panel">
+            <h3>Projects</h3>
+            <div class="projects-list">
+                {% for project in data.projects %}
+                <div class="project-item">
+                    <div class="project-header">
+                        <h4>{{ project.title }}</h4>
+                        <span class="project-type">{{ project.type }}</span>
+                    </div>
+                    <p class="role"><strong>Role:</strong> {{ project.role }}</p>
+                    <ul class="project-desc">
+                        {% for desc in project.description %}
+                        <li>{{ desc }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p class="learnings"><strong>Learned:</strong> {{ project.learnings }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}
